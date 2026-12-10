@@ -1,6 +1,6 @@
 sequenceDiagram
-    participant browser as Navegador
-    participant server as Servidor
+    participant browser as Browser
+    participant server as Server
 
     browser->>server: POST /new_note_spa (Content-type: application/json)
     activate server
