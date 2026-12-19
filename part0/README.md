@@ -8,17 +8,17 @@ them directly in the file view):
 
 | Exercise | File |
 |---|---|
-| 0.4 — New note (diagram of the traditional version) | `exercise-0.4-new-note.md` |
-| 0.5 — Diagram of the single page application (SPA) version | `exercise-0.5-spa-diagram.md` |
-| 0.6 — New note in the single page application version | `exercise-0.6-new-note-spa.md` |
+| 0.4 — New note (diagram of the traditional version) | [`exercise-0.4-new-note.md`](./exercise-0.4-new-note.md) |
+| 0.5 — Diagram of the single page application (SPA) version | [`exercise-0.5-spa-diagram.md`](./exercise-0.5-spa-diagram.md) |
+| 0.6 — New note in the single page application version | [`exercise-0.6-new-note-spa.md`](./exercise-0.6-new-note-spa.md) |
 
-## What distinguishes 0.5 from 0.4
+## What distinguishes 0.4, 0.5, and 0.6
 
-In 0.4 the **server generates the HTML** for the notes and the browser only
-receives it (a traditional web application). In 0.5 the server returns an
-empty document and the **browser** requests `data.json` and renders the DOM:
-the page never reloads. 0.6 is 0.4 applied to the SPA: the POST happens the
-same way, but the response is applied to the DOM without reloading.
+In **0.4** (traditional form flow), submitting the form sends an HTTP `POST` (`application/x-www-form-urlencoded`) to `/exampleapp/new_note`. The server responds with **`302 Found`**, forcing the browser to perform a **full page reload** (`GET /exampleapp/notes`, `main.css`, `main.js`, and `data.json`).
+
+In **0.5** (SPA initial load), the server returns an HTML shell (`/exampleapp/spa`) alongside `main.css` and `spa.js`. The **browser** runs `spa.js`, fetches `/exampleapp/data.json`, and renders the notes list into the DOM—after this initial load, the page does not reload on updates.
+
+In **0.6** (SPA new note), `spa.js` intercepts the submit event with `e.preventDefault()`, appends the note locally and redraws the DOM immediately, and sends an asynchronous JSON `POST` (`application/json`) to `/exampleapp/new_note_spa`. The server returns **`201 Created`**—no `302` redirect, no `GET /data.json`, and no page reload.
 
 ## Who did what
 
